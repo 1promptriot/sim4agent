@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sim4agent/fem",
+  "title": "sim4 – FEM for AI agents",
+  "description": "FEM stress analysis for AI agents: upload CAD, load faces, get a verdict and a 3D result link.",
+  "version": "1.1.0",
+  "websiteUrl": "https://sim4agent.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sim4agent.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://sim4agent.com/favicon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ]
+}
