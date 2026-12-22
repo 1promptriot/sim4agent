@@ -37,8 +37,8 @@ Typical choices: bolt holes → support on all faces of those holes (holes with 
 ```
 POST https://sim4agent.com/v1/jobs
 {"model_id": "mdl_…", "material": "Stahl S355",
- "supports": [{"type": "fixed", "faces": [11, 12, 13, 14]}],
- "loads": [{"type": "force", "faces": [10], "vector": [0, 0, -60000]}],
+ "supports": [{"type": "fixed", "faces": [107, 108, 109, 110, 111, 112, 113, 114]}],
+ "loads": [{"type": "force", "faces": [71], "vector": [0, 0, -100000]}],
  "mesh": "mittel"}
 ```
 

@@ -45,7 +45,7 @@ def call(method, path, body=None, raw=None, filename=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--example", default="karabiner", help="example part: karabiner, mtb or bock (default karabiner)")
+    ap.add_argument("--example", default="karabiner", help="example part: karabiner, mtb or halter (default karabiner)")
     ap.add_argument("--file", help="your own CAD file (STEP recommended) instead of the example")
     ap.add_argument("--fixed", help="face ids of the fixed support, e.g. 3,4")
     ap.add_argument("--force", help="face ids that carry the force, e.g. 7")
