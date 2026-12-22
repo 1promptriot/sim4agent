@@ -38,7 +38,6 @@ Create an API key at https://sim4agent.com/account ("API keys"), then:
 ```bash
 export SIM4_KEY=s4a_...
 python examples/python/stress_check.py           # example part "karabiner", default setup – free, answers at once
-bash examples/curl/stress_check.sh               # same with curl + jq
 python examples/python/stress_check.py --file bracket.step                       # lists the faces of your part
 python examples/python/stress_check.py --file bracket.step --fixed 3,4 --force 7 --fz -1000 --material "Stahl S355"
 ```
