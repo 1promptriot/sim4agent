@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "sim4": { "type": "http", "url": "https://sim4agent.com/mcp" }
+  }
+}

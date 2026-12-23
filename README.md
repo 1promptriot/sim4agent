@@ -11,6 +11,14 @@ A simulation, not a certified strength verification; supports are idealised.
 This repository holds the **public pieces only**: connection examples, the [agent skill](skills/sim4/SKILL.md) and
 the [MCP registry entry](server.json). The service itself is not open source.
 
+## When it is useful
+
+An agent can write a finite-element script itself, and for a simple beam a formula is enough. sim4 is meant for real CAD
+geometry (holes, fillets, several loads), bolts to VDI 2230, contact, buckling or temperature, for agents without a
+computer to install a solver on, and for results that somebody else has to check: every job has a report, a 3D page and
+the solver input file. Accuracy: [26 reference cases](https://sim4agent.com/verification/) against closed-form
+solutions, NAFEMS benchmarks and published tests.
+
 ## Connect an AI client (MCP)
 
 Server URL: **`https://sim4agent.com/mcp`** (Streamable HTTP). No key to copy: when a tool needs your account, the
@@ -21,6 +29,7 @@ start jobs, which uses credits; share links). Disconnect any time in the account
 |---|---|
 | Claude (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://sim4agent.com/mcp` |
 | Claude Code | `claude mcp add --transport http sim4 https://sim4agent.com/mcp`, then `/mcp` → Authenticate |
+| Claude Code, with skill | `/plugin marketplace add 1promptriot/sim4agent`, then `/plugin install sim4@sim4agent` |
 | ChatGPT | Settings → Apps & Connectors → Advanced → Developer mode → Create → URL above, authentication OAuth |
 | Cursor | [`examples/mcp/cursor.json`](examples/mcp/cursor.json) → `~/.cursor/mcp.json` |
 | VS Code / Copilot | [`examples/mcp/vscode.json`](examples/mcp/vscode.json) → `.vscode/mcp.json` |
@@ -52,7 +61,7 @@ max. von Mises stress: 311286000 Pa  max. displacement: 0.00101101 m
 
 ## Credits
 
-Every new account gets 10 free credits once. A job costs 1 / 2 / 4 / 8 credits (coarse / medium / fine / very fine
+Every account gets 20 free credits per month (coarse and medium meshes, one job at a time). Fine and very fine meshes need purchased credits; after 3 finished analyses you get 4 extra credits and one fine mesh to try. A job costs 1 / 2 / 4 / 8 credits (coarse / medium / fine / very fine
 mesh, big models more – `dry_run` shows the price first); the three example parts with their default setup are free.
 Failed, rejected or cancelled jobs are refunded. Packs: https://sim4agent.com/pricing/
 

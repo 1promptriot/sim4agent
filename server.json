@@ -3,7 +3,12 @@
   "name": "com.sim4agent/fem",
   "title": "sim4 – FEM for AI agents",
   "description": "FEM stress analysis for AI agents: upload CAD, load faces, get a verdict and a 3D result link.",
-  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/1promptriot/sim4agent",
+    "source": "github",
+    "id": "1506477631"
+  },
+  "version": "1.2.0",
   "websiteUrl": "https://sim4agent.com",
   "remotes": [
     {

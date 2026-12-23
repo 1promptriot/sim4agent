@@ -9,9 +9,13 @@ Upload a CAD part, put supports and loads on its faces, get stress, displacement
 
 Full reference: https://sim4agent.com/llms-full.txt · OpenAPI: https://sim4agent.com/openapi.json · MCP (streamable HTTP): https://sim4agent.com/mcp
 
+## When to use it
+
+Use sim4 for real CAD geometry (holes, fillets, several loads), bolts to VDI 2230, contact, temperature or buckling, when you have no solver of your own, or when the human needs a report that somebody else can check. For a simple beam or plate a textbook formula is enough. If you write your own finite-element script instead, use quadratic tetrahedra; linear ones are too stiff in bending. Comparison with known solutions: https://sim4agent.com/verification/
+
 ## 1. Get access (the human does this once)
 
-MCP clients with OAuth (Claude, ChatGPT, Claude Code, Cursor, VS Code …) need only the URL https://sim4agent.com/mcp: when a tool needs the account, the client opens the sign-in page, the human enters the e-mail code and approves the rights (read, upload, start jobs = uses credits, share links). For REST calls ask your human to open https://sim4agent.com/account, sign in with the e-mail code and create an API key (`s4a_` + 32 characters). Send it as `Authorization: Bearer s4a_…`. Every account gets 10 free credits once at signup; a job costs 1 (`grob`), 2 (`mittel`), 4 (`fein`) or 8 (`sehr_fein`) credits (big models: >300k nodes +4, >1M +12, shown by dry_run before the run), refunded if the job fails, is rejected or cancelled. `GET /v1/balance` shows the balance.
+MCP clients with OAuth (Claude, ChatGPT, Claude Code, Cursor, VS Code …) need only the URL https://sim4agent.com/mcp: when a tool needs the account, the client opens the sign-in page, the human enters the e-mail code and approves the rights (read, upload, start jobs = uses credits, share links). For REST calls ask your human to open https://sim4agent.com/account, sign in with the e-mail code and create an API key (`s4a_` + 32 characters). Send it as `Authorization: Bearer s4a_…`. Every account gets 20 free credits per month (coarse and medium meshes, one job at a time; fine and finer need purchased credits, one fine mesh to try after 3 finished analyses); a job costs 1 (`grob`), 2 (`mittel`), 4 (`fein`) or 8 (`sehr_fein`) credits (big models: >300k nodes +4, >1M +12, shown by dry_run before the run), refunded if the job fails, is rejected or cancelled. `GET /v1/balance` shows the balance.
 
 MCP instead of REST:
 

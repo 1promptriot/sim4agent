@@ -1,0 +1,8 @@
+{
+  "name": "sim4agent",
+  "owner": { "name": "sim4agent.com", "email": "support@sim4agent.com" },
+  "metadata": { "description": "FEM stress analysis for AI agents" },
+  "plugins": [
+    { "name": "sim4", "source": "./", "description": "FEM stress analysis of CAD parts: MCP server and skill", "category": "engineering" }
+  ]
+}
